@@ -1,5 +1,5 @@
 Two Sum
-- Given the tareget, return the indexes of the pair that add up to it. 
+- Given the target, return the indexes of the pair that add up to it. 
 - The trick here was the negative numbers
   -> I transformed the list in a dict, {x: index(x)}
   -> Then to find the second elem of the pair y in (x + y = target), I did y = target - x. 
