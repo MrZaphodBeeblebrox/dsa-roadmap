@@ -1,21 +1,28 @@
 class Solution:
-    def twoSum(self, numbers: list[int], target: int) -> list[int]:
-        left, right = 0, len(numbers) - 1
-        while left < right:
-            if numbers[left] + numbers[right] < target: 
-                left += 1
+    def isValid(self, s: str) -> bool:
+        temp = ['Not Equal']
 
-            elif numbers[left] + numbers[right] > target:
-                right -= 1
+        mappings = { ")":"(", "]": "[", "}":"{"}
+
+        for _str in s:
+            if _str in ['(','[', '{']:
+                temp.append(_str)
+
+            elif mappings[_str] == temp[-1]:
+                temp.pop()
 
             else:
-                break
+                return False
 
-        return [left + 1, right + 1]
+        if len(temp) == 1:
+            return True
 
+        return False
+
+    
 def main():
     sol = Solution()
-    sol.twoSum([2,7,11,15], 9)
+    sol.isValid("()")
 
 if __name__ == '__main__':
     main()
